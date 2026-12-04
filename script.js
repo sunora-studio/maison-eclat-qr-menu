@@ -844,5 +844,401 @@ observer.observe(menuGrid, {
 });
 
 enhanceCards();
+/* MAISON ECLAT — MY ORDER */
 
+const orderLabels = {
+  fr: {
+    title: "Ma commande",
+    add: "Ajouter à ma commande",
+    added: "Ajouté ✓",
+    total: "Total",
+    nutrition: "Valeurs nutritionnelles totales",
+    empty: "Votre commande est vide.",
+    clear: "Vider la commande",
+    close: "Fermer",
+    note: "Commande indicative, non transmise au restaurant."
+  },
+  en: {
+    title: "My Order",
+    add: "Add to Order",
+    added: "Added ✓",
+    total: "Total",
+    nutrition: "Total Nutrition",
+    empty: "Your order is empty.",
+    clear: "Clear Order",
+    close: "Close",
+    note: "Personal order list. Not sent to the restaurant."
+  },
+  hy: {
+    title: "Իմ պատվերը",
+    add: "Ավելացնել պատվերին",
+    added: "Ավելացված է ✓",
+    total: "Ընդհանուր արժեք",
+    nutrition: "Ընդհանուր սննդային արժեք",
+    empty: "Ձեր պատվերը դատարկ է։",
+    clear: "Մաքրել պատվերը",
+    close: "Փակել",
+    note: "Անձնական պատվերի ցանկ։ Չի ուղարկվում ռեստորան։"
+  }
+};
+
+let myOrder = {};
+
+try {
+  const storedOrder = JSON.parse(
+    localStorage.getItem("maison-order") || "{}"
+  );
+
+  Object.entries(storedOrder || {}).forEach(([id, qty]) => {
+    if (
+      menuItems[id] &&
+      details[id] &&
+      Number.isInteger(qty) &&
+      qty > 0
+    ) {
+      myOrder[id] = Math.min(qty, 99);
+    }
+  });
+} catch (e) {}
+
+const orderButton = document.createElement("button");
+
+orderButton.type = "button";
+orderButton.className = "me-order-floating";
+
+document.body.appendChild(orderButton);
+
+const orderDialog = document.createElement("dialog");
+
+orderDialog.className = "me-order-dialog";
+orderDialog.setAttribute(
+  "aria-labelledby",
+  "me-order-title"
+);
+
+document.body.appendChild(orderDialog);
+
+let orderOverflow = "";
+let orderFocus = null;
+
+function orderMoney(value) {
+  return new Intl.NumberFormat(
+    currentLanguage === "hy" ? "hy-AM" :
+    currentLanguage === "fr" ? "fr-FR" : "en-GB",
+    {
+      style: "currency",
+      currency: "EUR"
+    }
+  ).format(value);
+}
+
+function updateOrderButton() {
+
+  const count = Object.values(myOrder)
+    .reduce((sum, qty) => sum + qty, 0);
+
+  const l = orderLabels[currentLanguage];
+
+  orderButton.innerHTML = `
+    <span>🛍</span>
+    <span>${l.title}</span>
+    <strong>${count}</strong>
+  `;
+}
+
+function saveOrder() {
+
+  try {
+    localStorage.setItem(
+      "maison-order",
+      JSON.stringify(myOrder)
+    );
+  } catch (e) {}
+
+  updateOrderButton();
+}
+
+function changeOrderQuantity(index, amount) {
+
+  const qty = Math.min(
+    99,
+    (myOrder[index] || 0) + amount
+  );
+
+  if (qty <= 0) {
+    delete myOrder[index];
+  } else {
+    myOrder[index] = qty;
+  }
+
+  saveOrder();
+
+  if (orderDialog.open) {
+    renderOrder();
+  }
+}
+
+function addOrderButtonToDish() {
+
+  if (activeIndex === null) return;
+
+  const body = dialog.querySelector(
+    ".me-dish-body"
+  );
+
+  if (!body) return;
+
+  if (body.querySelector(".me-add-order")) return;
+
+  const index = activeIndex;
+  const l = orderLabels[currentLanguage];
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "me-add-order";
+
+  button.textContent = "+ " + l.add;
+
+  button.addEventListener("click", () => {
+
+    changeOrderQuantity(index, 1);
+
+    button.textContent = l.added;
+
+    setTimeout(() => {
+      button.textContent = "+ " + l.add;
+    }, 1000);
+
+  });
+
+  const favorite = body.querySelector(
+    ".me-dish-favorite"
+  );
+
+  body.insertBefore(button, favorite);
+}
+
+const orderDishObserver = new MutationObserver(
+  addOrderButtonToDish
+);
+
+orderDishObserver.observe(dialog, {
+  childList: true
+});
+
+function renderOrder() {
+
+  const lang = currentLanguage;
+  const l = orderLabels[lang];
+  const nutritionLabels = labels[lang];
+
+  let total = 0;
+  let kcal = 0;
+  let protein = 0;
+  let fat = 0;
+  let carbs = 0;
+
+  const rows = Object.entries(myOrder)
+    .map(([index, qty]) => {
+
+      const item = menuItems[index];
+      const info = details[index];
+
+      if (!item || !info) return "";
+
+      total += Number(item.price) * qty;
+      kcal += info.kcal * qty;
+      protein += info.protein * qty;
+      fat += info.fat * qty;
+      carbs += info.carbs * qty;
+
+      return `
+        <div class="me-order-item">
+
+          <img
+            src="https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=240&q=80"
+            alt="${item.name[lang]}"
+          >
+
+          <div class="me-order-info">
+
+            <h3>${item.name[lang]}</h3>
+
+            <p>${orderMoney(item.price * qty)}</p>
+
+            <small>${info.kcal * qty} kcal</small>
+
+            <div class="me-order-quantity">
+
+              <button
+                data-index="${index}"
+                data-amount="-1"
+                aria-label="− ${item.name[lang]}"
+              >−</button>
+
+              <strong>${qty}</strong>
+
+              <button
+                data-index="${index}"
+                data-amount="1"
+                aria-label="+ ${item.name[lang]}"
+              >+</button>
+
+            </div>
+
+          </div>
+
+        </div>
+      `;
+
+    }).join("");
+
+  orderDialog.innerHTML = `
+
+    <div class="me-order-header">
+
+      <button
+        class="me-order-close"
+        aria-label="${l.close}"
+      >×</button>
+
+      <small>MAISON ÉCLAT</small>
+
+      <h2 id="me-order-title">${l.title}</h2>
+
+    </div>
+
+    <div class="me-order-body">
+
+      ${rows || `
+        <p class="me-order-empty">${l.empty}</p>
+      `}
+
+      <div class="me-order-total">
+
+        <span>${l.total}</span>
+
+        <strong>${orderMoney(total)}</strong>
+
+      </div>
+
+      <div class="me-order-nutrition">
+
+        <h3>${l.nutrition}</h3>
+
+        <div class="me-order-calories">
+          ${kcal} kcal
+        </div>
+
+        <div class="me-order-macros">
+
+          <div>
+            <strong>${protein} g</strong>
+            <small>${nutritionLabels.protein}</small>
+          </div>
+
+          <div>
+            <strong>${fat} g</strong>
+            <small>${nutritionLabels.fat}</small>
+          </div>
+
+          <div>
+            <strong>${carbs} g</strong>
+            <small>${nutritionLabels.carbs}</small>
+          </div>
+
+        </div>
+
+      </div>
+
+      <button class="me-order-clear">
+        ${l.clear}
+      </button>
+
+      <p class="me-order-note">
+        ${l.note}<br>
+        ${nutritionLabels.note}
+      </p>
+
+    </div>
+
+  `;
+}
+
+orderDialog.addEventListener("click", event => {
+
+  const button = event.target.closest("button");
+
+  if (!button) return;
+
+  if (button.matches(".me-order-close")) {
+    orderDialog.close();
+    return;
+  }
+
+  if (button.matches(".me-order-clear")) {
+
+    myOrder = {};
+    saveOrder();
+    renderOrder();
+    return;
+  }
+
+  if (button.hasAttribute("data-index")) {
+
+    changeOrderQuantity(
+      Number(button.dataset.index),
+      Number(button.dataset.amount)
+    );
+
+  }
+
+});
+
+orderButton.addEventListener("click", () => {
+
+  renderOrder();
+
+  orderFocus = document.activeElement;
+  orderOverflow = document.body.style.overflow;
+
+  orderDialog.showModal();
+
+  document.body.style.overflow = "hidden";
+
+});
+
+orderDialog.addEventListener("close", () => {
+
+  document.body.style.overflow = orderOverflow;
+
+  if (orderFocus && orderFocus.isConnected) {
+    orderFocus.focus({preventScroll: true});
+  }
+
+});
+
+const orderLanguageObserver = new MutationObserver(
+  updateOrderButton
+);
+
+orderLanguageObserver.observe(
+  document.documentElement,
+  {
+    attributes: true,
+    attributeFilter: ["lang"]
+  }
+);
+
+document.querySelectorAll("[data-lang]")
+  .forEach(button => {
+
+    button.addEventListener("click", () => {
+      setTimeout(updateOrderButton, 0);
+    });
+
+  });
+
+updateOrderButton();
 })();
