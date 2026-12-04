@@ -943,3 +943,458 @@ a {
     transition: none;
   }
 }
+/* =====================================
+   MAISON ECLAT
+   LUXURY ORDER EXPERIENCE
+===================================== */
+
+/* FLOATING ORDER BUTTON */
+
+.me-order-floating {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 22px;
+  min-height: 54px;
+  background: #18372D;
+  color: #F6F0E4;
+  border: 1px solid #C5A572;
+  border-radius: 50px;
+  box-shadow: 0 8px 30px rgba(16,39,31,.28);
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .3s ease;
+}
+
+.me-order-floating:hover {
+  background: #10271F;
+}
+
+.me-order-floating strong {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 5px;
+  border-radius: 50px;
+  background: #C5A572;
+  color: #18372D;
+  font-size: 13px;
+}
+
+/* ADD TO ORDER */
+
+.me-add-order {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 15px 12px;
+  margin: 20px 0 12px;
+  border: 1px solid #C5A572;
+  border-radius: 10px;
+  background: linear-gradient(
+    135deg,
+    #18372D,
+    #10271F
+  );
+  color: #F6F0E4;
+  font-size: 14px;
+  letter-spacing: .3px;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.me-add-order:hover {
+  background: #294B3D;
+}
+
+.me-add-order:active {
+  transform: scale(.98);
+}
+
+/* ORDER WINDOW */
+
+.me-order-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(560px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #C5A572;
+  border-radius: 22px;
+  background: #F6F0E4;
+  color: #29241F;
+  box-shadow: 0 25px 90px rgba(0,0,0,.35);
+  scrollbar-width: thin;
+  scrollbar-color: #C5A572 #F6F0E4;
+}
+
+.me-order-dialog[open] {
+  animation: meDialogOpen .4s ease both;
+}
+
+.me-order-dialog::backdrop {
+  background: rgba(16,39,31,.76);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+/* ORDER HEADER */
+
+.me-order-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: linear-gradient(
+    135deg,
+    #18372D,
+    #10271F
+  );
+  border-bottom: 1px solid #C5A572;
+  padding: 32px 55px;
+  text-align: center;
+}
+
+.me-order-header small {
+  display: block;
+  color: #C5A572;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+}
+
+.me-order-header h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 6vw, 36px);
+  font-weight: 400;
+  line-height: 1.3;
+  color: #F6F0E4;
+  margin: 0;
+}
+
+.me-order-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #C5A572;
+  border-radius: 50%;
+  background: transparent;
+  color: #F6F0E4;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ORDER CONTENT */
+
+.me-order-body {
+  padding: 25px;
+}
+
+.me-order-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(197,165,114,.4);
+}
+
+.me-order-item img {
+  display: block;
+  width: 105px;
+  height: 115px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.me-order-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.me-order-info h3 {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #18372D;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+
+.me-order-info p {
+  color: #947344;
+  font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.me-order-info small {
+  display: block;
+  color: #695D4C;
+  font-size: 12px;
+}
+
+/* QUANTITY CONTROLS */
+
+.me-order-quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.me-order-quantity button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #C5A572;
+  border-radius: 50%;
+  background: transparent;
+  color: #18372D;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.me-order-quantity button:hover {
+  background: #18372D;
+  color: #F6F0E4;
+}
+
+.me-order-quantity strong {
+  min-width: 20px;
+  text-align: center;
+  font-size: 15px;
+  color: #18372D;
+}
+
+/* TOTAL PRICE */
+
+.me-order-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 26px 0;
+  padding: 20px 0;
+  border-top: 1px solid #C5A572;
+  border-bottom: 1px solid #C5A572;
+  color: #18372D;
+}
+
+.me-order-total span {
+  font-size: 15px;
+}
+
+.me-order-total strong {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* NUTRITION CALCULATOR */
+
+.me-order-nutrition {
+  background: linear-gradient(
+    145deg,
+    #18372D,
+    #10271F
+  );
+  border: 1px solid #C5A572;
+  border-radius: 16px;
+  padding: 26px 16px;
+  text-align: center;
+  color: #F6F0E4;
+}
+
+.me-order-nutrition h3 {
+  color: #C5A572;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  margin: 0 0 15px;
+}
+
+.me-order-calories {
+  font-family: Georgia, serif;
+  font-size: 40px;
+  font-weight: 400;
+  color: #F6F0E4;
+  margin-bottom: 24px;
+}
+
+.me-order-macros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 8px;
+}
+
+.me-order-macros > div {
+  padding: 16px 4px;
+  border: 1px solid rgba(197,165,114,.4);
+  border-radius: 10px;
+  background: rgba(255,255,255,.04);
+}
+
+.me-order-macros strong {
+  display: block;
+  color: #F6F0E4;
+  font-size: 20px;
+  font-weight: 400;
+  margin-bottom: 7px;
+}
+
+.me-order-macros small {
+  display: block;
+  color: #C5A572;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* CLEAR ORDER */
+
+.me-order-clear {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid #C5A572;
+  border-radius: 10px;
+  background: transparent;
+  color: #18372D;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.me-order-clear:hover {
+  background: #EDE5D6;
+}
+
+.me-order-empty {
+  padding: 35px 10px;
+  color: #695D4C;
+  text-align: center;
+  font-size: 15px;
+}
+
+.me-order-note {
+  font-size: 10px;
+  line-height: 1.7;
+  text-align: center;
+  color: #796E5F;
+  margin: 18px 0 0;
+}
+
+/* ACCESSIBILITY */
+
+.me-order-dialog button:focus-visible,
+.me-order-floating:focus-visible,
+.me-add-order:focus-visible {
+  outline: 2px solid #C5A572;
+  outline-offset: 3px;
+}
+
+/* SPACE FOR FLOATING BUTTON */
+
+body {
+  padding-bottom: calc(
+    100px + env(safe-area-inset-bottom)
+  );
+}
+
+/* MOBILE ORDER SHEET */
+
+@media (max-width: 768px) {
+
+  .me-order-dialog {
+    inset: auto 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+  }
+
+  .me-order-dialog[open] {
+    animation: meSheetOpen .4s ease both;
+  }
+
+  .me-order-body {
+    padding: 20px 16px;
+    padding-bottom: calc(
+      28px + env(safe-area-inset-bottom)
+    );
+  }
+
+  .me-order-item {
+    gap: 12px;
+  }
+
+  .me-order-item img {
+    width: 85px;
+    height: 100px;
+  }
+
+  .me-order-info h3 {
+    font-size: 17px;
+  }
+
+  .me-order-total strong {
+    font-size: 26px;
+  }
+
+  .me-order-calories {
+    font-size: 36px;
+  }
+
+  .me-order-macros strong {
+    font-size: 18px;
+  }
+
+  .me-order-macros small {
+    font-size: 10px;
+  }
+
+  .me-order-floating {
+    bottom: calc(
+      18px + env(safe-area-inset-bottom)
+    );
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-order-dialog[open] {
+    animation: none;
+  }
+
+  .me-order-dialog button,
+  .me-order-floating,
+  .me-add-order {
+    transition: none;
+  }
+}
