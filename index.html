@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#18372D">
+  <meta name="description" content="Maison Éclat — French Café & Pâtisserie. Discover our digital menu.">
+
+  <title>Maison Éclat | Café & Pâtisserie</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="#" class="logo">MAISON ÉCLAT</a>
+
+    <div class="language-switch">
+      <button data-lang="fr" class="active">FR</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="hy">HY</button>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">CAFÉ & PÂTISSERIE</span>
+
+        <h1>Maison Éclat</h1>
+
+        <div class="ornament">✦</div>
+
+        <p data-i18n="hero">
+          L'art de savourer chaque instant.
+        </p>
+
+        <a href="#menu" class="hero-button" data-i18n="discover">
+          Découvrir le menu
+        </a>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+
+      <div class="section-heading">
+        <span>LA COLLECTION GOURMANDE</span>
+        <h2 data-i18n="menu">Notre Menu</h2>
+        <div class="ornament">✦</div>
+      </div>
+
+      <div class="search-box">
+        <input type="search"
+               id="menu-search"
+               aria-label="Rechercher"
+               placeholder="Rechercher...">
+      </div>
+
+      <nav class="categories" aria-label="Menu categories">
+        <button class="active" data-category="all">Tout</button>
+        <button data-category="breakfast">Petit-déjeuner</button>
+        <button data-category="pastry">Pâtisserie</button>
+        <button data-category="main">Plats</button>
+        <button data-category="dessert">Desserts</button>
+        <button data-category="drinks">Boissons</button>
+      </nav>
+
+      <div id="menu-grid" class="menu-grid"></div>
+
+    </section>
+
+    <section class="philosophy">
+      <span>NOTRE PHILOSOPHIE</span>
+      <h2>Le goût de l'élégance.</h2>
+      <p>
+        Chaque création raconte une histoire,
+        chaque saveur devient un souvenir.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <h2>MAISON ÉCLAT</h2>
+    <p>Café & Pâtisserie</p>
+    <div class="ornament">✦</div>
+    <p>Digital experience by SUNORA STUDIO</p>
+    <p>Designed by Arpine Stepanyan</p>
+    <small>© 2026 Maison Éclat</small>
+  </footer>
+
+  <button id="back-to-top"
+          class="back-to-top"
+          aria-label="Retour en haut">
+    ↑
+  </button>
+
+  <script src="script.js" defer></script>
+
+</body>
+</html>
