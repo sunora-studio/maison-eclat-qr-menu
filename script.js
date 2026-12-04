@@ -384,3 +384,465 @@ backToTop.addEventListener("click", () => {
 });
 
 changeLanguage(currentLanguage);
+/* MAISON ECLAT — Interactive Dish Experience */
+
+(() => {
+
+const details = [
+  {
+    kcal: 420, weight: "220 g", time: 12,
+    protein: 14, fat: 24, carbs: 37,
+    ingredients: [
+      "Pain artisanal, avocat, œuf, citron, huile d'olive.",
+      "Artisan bread, avocado, egg, lemon, olive oil.",
+      "Հաց, ավոկադո, ձու, կիտրոն, ձիթապտղի յուղ։"
+    ],
+    allergens: [
+      "Gluten, œufs",
+      "Gluten, eggs",
+      "Գլյուտեն, ձու"
+    ],
+    pairing: 8
+  },
+  {
+    kcal: 380, weight: "180 g", time: 15,
+    protein: 9, fat: 12, carbs: 59,
+    ingredients: [
+      "Farine, lait, œufs, beurre, sucre, fruits frais.",
+      "Flour, milk, eggs, butter, sugar, fresh fruit.",
+      "Ալյուր, կաթ, ձու, կարագ, շաքար, թարմ մրգեր։"
+    ],
+    allergens: [
+      "Gluten, lait, œufs",
+      "Gluten, milk, eggs",
+      "Գլյուտեն, կաթ, ձու"
+    ],
+    pairing: 8
+  },
+  {
+    kcal: 320, weight: "80 g", time: 5,
+    protein: 6, fat: 17, carbs: 36,
+    ingredients: [
+      "Farine de blé, beurre, lait, sucre, levure, sel.",
+      "Wheat flour, butter, milk, sugar, yeast, salt.",
+      "Ցորենի ալյուր, կարագ, կաթ, շաքար, խմորիչ, աղ։"
+    ],
+    allergens: [
+      "Gluten, lait",
+      "Gluten, milk",
+      "Գլյուտեն, կաթ"
+    ],
+    pairing: 8
+  },
+  {
+    kcal: 240, weight: "60 g", time: 5,
+    protein: 4, fat: 12, carbs: 29,
+    ingredients: [
+      "Amandes, blancs d'œufs, sucre, crème.",
+      "Almonds, egg whites, sugar, cream.",
+      "Նուշ, ձվի սպիտակուց, շաքար, սերուցք։"
+    ],
+    allergens: [
+      "Amandes, œufs, lait",
+      "Almonds, eggs, milk",
+      "Նուշ, ձու, կաթ"
+    ],
+    pairing: 9
+  },
+  {
+    kcal: 580, weight: "300 g", time: 20,
+    protein: 19, fat: 28, carbs: 63,
+    ingredients: [
+      "Pâtes, basilic, parmesan, pignons, ail, huile d'olive.",
+      "Pasta, basil, parmesan, pine nuts, garlic, olive oil.",
+      "Պաստա, ռեհան, պարմեզան, սոճու ընկույզ, սխտոր, ձիթապտղի յուղ։"
+    ],
+    allergens: [
+      "Gluten, lait, pignons",
+      "Gluten, milk, pine nuts",
+      "Գլյուտեն, կաթ, սոճու ընկույզ"
+    ],
+    pairing: 5
+  },
+  {
+    kcal: 210, weight: "200 g", time: 10,
+    protein: 4, fat: 14, carbs: 17,
+    ingredients: [
+      "Laitue, tomates, concombre, carottes, citron, huile d'olive.",
+      "Lettuce, tomatoes, cucumber, carrots, lemon, olive oil.",
+      "Հազար, լոլիկ, վարունգ, գազար, կիտրոն, ձիթապտղի յուղ։"
+    ],
+    allergens: [
+      "À confirmer",
+      "To be confirmed",
+      "Ենթակա է ճշտման"
+    ],
+    pairing: 4
+  },
+  {
+    kcal: 450, weight: "130 g", time: 8,
+    protein: 6, fat: 26, carbs: 48,
+    ingredients: [
+      "Chocolat noir, beurre, farine, œufs, sucre, crème.",
+      "Dark chocolate, butter, flour, eggs, sugar, cream.",
+      "Սև շոկոլադ, կարագ, ալյուր, ձու, շաքար, սերուցք։"
+    ],
+    allergens: [
+      "Gluten, œufs, lait",
+      "Gluten, eggs, milk",
+      "Գլյուտեն, ձու, կաթ"
+    ],
+    pairing: 9
+  },
+  {
+    kcal: 340, weight: "120 g", time: 5,
+    protein: 5, fat: 16, carbs: 44,
+    ingredients: [
+      "Farine, œufs, beurre, crème, sucre, fruits frais.",
+      "Flour, eggs, butter, cream, sugar, fresh fruit.",
+      "Ալյուր, ձու, կարագ, սերուցք, շաքար, թարմ մրգեր։"
+    ],
+    allergens: [
+      "Gluten, œufs, lait",
+      "Gluten, eggs, milk",
+      "Գլյուտեն, ձու, կաթ"
+    ],
+    pairing: 8
+  },
+  {
+    kcal: 120, weight: "200 ml", time: 5,
+    protein: 6, fat: 6, carbs: 10,
+    ingredients: [
+      "Espresso, lait entier, mousse de lait.",
+      "Espresso, whole milk, milk foam.",
+      "Էսպրեսո, անարատ կաթ, կաթնային փրփուր։"
+    ],
+    allergens: ["Lait", "Milk", "Կաթ"],
+    pairing: 2
+  },
+  {
+    kcal: 3, weight: "30 ml", time: 3,
+    protein: 0, fat: 0, carbs: 0,
+    ingredients: [
+      "Café fraîchement moulu, eau.",
+      "Freshly ground coffee, water.",
+      "Թարմ աղացած սուրճ, ջուր։"
+    ],
+    allergens: [
+      "À confirmer",
+      "To be confirmed",
+      "Ենթակա է ճշտման"
+    ],
+    pairing: 3
+  }
+];
+
+const labels = {
+  fr: {
+    view: "Voir les détails",
+    calories: "Calories",
+    portion: "Portion",
+    time: "Service",
+    ingredients: "Ingrédients",
+    nutrition: "Valeurs nutritionnelles",
+    protein: "Protéines",
+    fat: "Lipides",
+    carbs: "Glucides",
+    allergens: "Allergènes",
+    pairing: "Suggestion du chef",
+    save: "Ajouter aux favoris",
+    saved: "Ajouté aux favoris",
+    close: "Fermer",
+    note: "Données indicatives. Allergènes à confirmer."
+  },
+  en: {
+    view: "View details",
+    calories: "Calories",
+    portion: "Portion",
+    time: "Service",
+    ingredients: "Ingredients",
+    nutrition: "Nutritional values",
+    protein: "Protein",
+    fat: "Fat",
+    carbs: "Carbs",
+    allergens: "Allergens",
+    pairing: "Chef's recommendation",
+    save: "Add to favorites",
+    saved: "Added to favorites",
+    close: "Close",
+    note: "Illustrative values. Allergens require confirmation."
+  },
+  hy: {
+    view: "Դիտել մանրամասները",
+    calories: "Կալորիականություն",
+    portion: "Չափաբաժին",
+    time: "Մատուցում",
+    ingredients: "Բաղադրություն",
+    nutrition: "Սննդային արժեք",
+    protein: "Սպիտակուց",
+    fat: "Ճարպ",
+    carbs: "Ածխաջուր",
+    allergens: "Ալերգեններ",
+    pairing: "Շեֆ-խոհարարի առաջարկը",
+    save: "Ավելացնել նախընտրածներին",
+    saved: "Ավելացված է նախընտրածներին",
+    close: "Փակել",
+    note: "Օրինակային տվյալներ։ Ալերգենները ենթակա են ճշտման։"
+  }
+};
+
+let favorites = [];
+
+try {
+  const stored = JSON.parse(
+    localStorage.getItem("maison-favorites") || "[]"
+  );
+  if (Array.isArray(stored)) favorites = stored;
+} catch (e) {}
+
+const dialog = document.createElement("dialog");
+dialog.className = "me-dish-dialog";
+dialog.setAttribute("aria-labelledby", "me-dish-title");
+document.body.appendChild(dialog);
+
+let activeIndex = null;
+let previousFocus = null;
+let previousOverflow = "";
+
+function openDish(index) {
+
+  const item = menuItems[index];
+  const info = details[index];
+
+  if (!item || !info) return;
+
+  activeIndex = index;
+
+  const lang = currentLanguage;
+  const l = labels[lang];
+  const n = {fr: 0, en: 1, hy: 2}[lang];
+
+  const price = new Intl.NumberFormat(
+    lang === "hy" ? "hy-AM" :
+    lang === "fr" ? "fr-FR" : "en-GB",
+    {style: "currency", currency: "EUR"}
+  ).format(item.price);
+
+  dialog.innerHTML = `
+    <div class="me-dish-photo">
+      <img
+        src="https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=1000&q=85"
+        alt="${item.name[lang]}"
+      >
+      <button class="me-dish-close"
+        aria-label="${l.close}">×</button>
+    </div>
+
+    <div class="me-dish-body">
+
+      <div class="me-dish-brand">
+        MAISON ÉCLAT
+      </div>
+
+      <h2 id="me-dish-title">
+        ${item.name[lang]}
+      </h2>
+
+      <div class="me-dish-price">
+        ${price}
+      </div>
+
+      <p>${item.description[lang]}</p>
+
+      <div class="me-dish-stats">
+        <div>
+          <strong>${info.kcal} kcal</strong>
+          <small>${l.calories}</small>
+        </div>
+        <div>
+          <strong>${info.weight}</strong>
+          <small>${l.portion}</small>
+        </div>
+        <div>
+          <strong>${info.time} min</strong>
+          <small>${l.time}</small>
+        </div>
+      </div>
+
+      <section class="me-dish-section">
+        <h3>${l.ingredients}</h3>
+        <p>${info.ingredients[n]}</p>
+      </section>
+
+      <section class="me-dish-section">
+        <h3>${l.nutrition}</h3>
+
+        <div class="me-dish-stats">
+          <div>
+            <strong>${info.protein} g</strong>
+            <small>${l.protein}</small>
+          </div>
+          <div>
+            <strong>${info.fat} g</strong>
+            <small>${l.fat}</small>
+          </div>
+          <div>
+            <strong>${info.carbs} g</strong>
+            <small>${l.carbs}</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="me-dish-allergens">
+        <h3>⚠ ${l.allergens}</h3>
+        <p>${info.allergens[n]}</p>
+      </section>
+
+      <section class="me-dish-pairing">
+        <h3>✦ ${l.pairing}</h3>
+        <button class="me-pairing-link">
+          ${menuItems[info.pairing].name[lang]} →
+        </button>
+      </section>
+
+      <button class="me-dish-favorite"
+        aria-pressed="${favorites.includes(index)}">
+        ${favorites.includes(index)
+          ? "♥ " + l.saved
+          : "♡ " + l.save}
+      </button>
+
+      <p class="me-dish-note">${l.note}</p>
+
+    </div>
+  `;
+
+  dialog.querySelector(".me-dish-close")
+    .addEventListener("click", () => dialog.close());
+
+  dialog.querySelector(".me-pairing-link")
+    .addEventListener("click", () => {
+      openDish(info.pairing);
+    });
+
+  dialog.querySelector(".me-dish-favorite")
+    .addEventListener("click", function () {
+
+      if (favorites.includes(index)) {
+        favorites = favorites.filter(i => i !== index);
+      } else {
+        favorites.push(index);
+      }
+
+      try {
+        localStorage.setItem(
+          "maison-favorites",
+          JSON.stringify(favorites)
+        );
+      } catch (e) {}
+
+      const saved = favorites.includes(index);
+
+      this.textContent = saved
+        ? "♥ " + l.saved
+        : "♡ " + l.save;
+
+      this.setAttribute("aria-pressed", saved);
+      enhanceCards();
+    });
+
+  if (!dialog.open) {
+    previousFocus = document.activeElement;
+    previousOverflow = document.body.style.overflow;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+  }
+
+  dialog.scrollTop = 0;
+  dialog.querySelector(".me-dish-close").focus({
+    preventScroll: true
+  });
+}
+
+dialog.addEventListener("close", () => {
+  document.body.style.overflow = previousOverflow;
+  activeIndex = null;
+
+  if (previousFocus && previousFocus.isConnected) {
+    previousFocus.focus({preventScroll: true});
+  }
+});
+
+dialog.addEventListener("click", event => {
+  if (event.target === dialog) {
+    const rect = dialog.getBoundingClientRect();
+
+    if (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    ) {
+      dialog.close();
+    }
+  }
+});
+
+function enhanceCards() {
+
+  document.querySelectorAll(".menu-card")
+    .forEach(card => {
+
+      const title = card.querySelector("h3");
+      if (!title) return;
+
+      const index = menuItems.findIndex(item =>
+        Object.values(item.name).includes(
+          title.textContent.trim()
+        )
+      );
+
+      if (index < 0) return;
+
+      let button = card.querySelector(".me-view-details");
+
+      if (!button) {
+
+        button = document.createElement("button");
+        button.type = "button";
+        button.className = "me-view-details";
+
+        const content = card.querySelector(".card-content");
+
+        (content || card).appendChild(button);
+
+        card.addEventListener("click", event => {
+          if (event.target.closest("a")) return;
+          openDish(index);
+        });
+
+        card.style.cursor = "pointer";
+      }
+
+      button.textContent =
+        (favorites.includes(index) ? "♥ " : "") +
+        labels[currentLanguage].view + " →";
+
+      button.setAttribute(
+        "aria-label",
+        labels[currentLanguage].view + ": " +
+        menuItems[index].name[currentLanguage]
+      );
+
+    });
+}
+
+const observer = new MutationObserver(enhanceCards);
+
+observer.observe(menuGrid, {
+  childList: true
+});
+
+enhanceCards();
+
+})();
