@@ -488,4 +488,95 @@ a {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+} 
+/* MAISON ECLAT — Mobile Refinement */
+
+@media (max-width: 768px) {
+
+  html {
+    scroll-padding-top: 110px;
+  }
+
+  header {
+    z-index: 1000;
+  }
+
+  h1 {
+    font-size: clamp(28px, 7vw, 42px);
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: clamp(24px, 6vw, 34px);
+    line-height: 1.3;
+  }
+
+  .menu-grid {
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .menu-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .menu-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .menu-card h3 {
+    font-size: 19px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .menu-card p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .price {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 17px;
+  }
+
+  .categories {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px;
+  }
+
+  .categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .categories button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .menu-card {
+    transition: transform 0.25s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 }
