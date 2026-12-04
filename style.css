@@ -580,3 +580,366 @@ a {
     scroll-behavior: auto !important;
   }
 }
+/* =====================================
+   MAISON ECLAT
+   LUXURY DISH DETAILS
+===================================== */
+
+.me-dish-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(560px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #C5A572;
+  border-radius: 22px;
+  background: #F6F0E4;
+  color: #29241F;
+  box-shadow: 0 25px 90px rgba(0,0,0,.35);
+  scrollbar-width: thin;
+  scrollbar-color: #C5A572 #F6F0E4;
+}
+
+.me-dish-dialog[open] {
+  animation: meDialogOpen .4s ease both;
+}
+
+.me-dish-dialog::backdrop {
+  background: rgba(16,39,31,.76);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+@keyframes meDialogOpen {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* DISH IMAGE */
+
+.me-dish-photo {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  background: #18372D;
+}
+
+.me-dish-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.me-dish-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 55%,
+    rgba(16,39,31,.3)
+  );
+  pointer-events: none;
+}
+
+/* CLOSE BUTTON */
+
+.me-dish-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #C5A572;
+  border-radius: 50%;
+  background: #18372D;
+  color: #F6F0E4;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background .25s ease;
+}
+
+.me-dish-close:hover {
+  background: #10271F;
+}
+
+/* MAIN CONTENT */
+
+.me-dish-body {
+  padding: 30px;
+}
+
+.me-dish-brand {
+  color: #947344;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.me-dish-body h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 5vw, 38px);
+  font-weight: 400;
+  line-height: 1.25;
+  color: #18372D;
+  text-align: center;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.me-dish-price {
+  color: #947344;
+  font-size: 24px;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.me-dish-body p {
+  color: #554A3E;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 15px;
+}
+
+/* CALORIES - PORTION - TIME */
+
+.me-dish-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 8px;
+  margin: 22px 0;
+}
+
+.me-dish-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 85px;
+  padding: 12px 5px;
+  background: #EDE5D6;
+  border: 1px solid rgba(197,165,114,.4);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.me-dish-stats strong {
+  display: block;
+  color: #18372D;
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+
+.me-dish-stats small {
+  color: #695D4C;
+  font-size: 10px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* INGREDIENTS & NUTRITION */
+
+.me-dish-section {
+  border-top: 1px solid rgba(197,165,114,.5);
+  padding-top: 20px;
+  margin-top: 20px;
+}
+
+.me-dish-body h3 {
+  font-family: Georgia, serif;
+  color: #18372D;
+  font-size: 20px;
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+
+/* ALLERGENS */
+
+.me-dish-allergens {
+  background: #EEE3D1;
+  border-left: 3px solid #A68A64;
+  border-radius: 0 10px 10px 0;
+  padding: 18px;
+  margin: 22px 0;
+}
+
+.me-dish-allergens h3 {
+  color: #795A30;
+  font-size: 17px;
+}
+
+.me-dish-allergens p {
+  margin-bottom: 0;
+}
+
+/* CHEF RECOMMENDATION */
+
+.me-dish-pairing {
+  background: linear-gradient(
+    135deg,
+    #18372D,
+    #10271F
+  );
+  border: 1px solid #C5A572;
+  border-radius: 14px;
+  padding: 24px 18px;
+  text-align: center;
+  margin: 22px 0;
+}
+
+.me-dish-pairing h3 {
+  color: #C5A572;
+  font-size: 18px;
+}
+
+.me-pairing-link {
+  background: transparent;
+  border: 0;
+  padding: 8px;
+  color: #F6F0E4;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* FAVORITES */
+
+.me-dish-favorite {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 10px;
+  border: 1px solid #18372D;
+  border-radius: 10px;
+  background: transparent;
+  color: #18372D;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.me-dish-favorite[aria-pressed="true"] {
+  background: #18372D;
+  color: #C5A572;
+}
+
+.me-dish-body .me-dish-note {
+  color: #796E5F;
+  font-size: 10px;
+  text-align: center;
+  margin: 18px 0 0;
+}
+
+/* DETAILS BUTTON ON MENU CARDS */
+
+.me-view-details {
+  display: block;
+  width: 100%;
+  padding: 12px 5px;
+  margin-top: 12px;
+  border: 0;
+  border-top: 1px solid rgba(197,165,114,.45);
+  background: transparent;
+  color: #947344;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+  transition: color .25s ease;
+}
+
+.me-view-details:hover {
+  color: #18372D;
+}
+
+.me-dish-dialog button:focus-visible,
+.me-view-details:focus-visible {
+  outline: 2px solid #947344;
+  outline-offset: 3px;
+}
+
+/* MOBILE BOTTOM SHEET */
+
+@media (max-width: 768px) {
+
+  .me-dish-dialog {
+    inset: auto 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 92dvh;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+  }
+
+  .me-dish-dialog[open] {
+    animation: meSheetOpen .4s ease both;
+  }
+
+  .me-dish-photo {
+    height: 230px;
+  }
+
+  .me-dish-body {
+    padding: 24px 18px;
+    padding-bottom: calc(
+      28px + env(safe-area-inset-bottom)
+    );
+  }
+
+  .me-dish-stats strong {
+    font-size: 17px;
+  }
+
+  .me-dish-stats small {
+    font-size: 10px;
+  }
+
+  .me-dish-body h3 {
+    font-size: 18px;
+  }
+
+  .me-view-details {
+    font-size: 11px;
+  }
+
+}
+
+@keyframes meSheetOpen {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-dish-dialog[open] {
+    animation: none;
+  }
+
+  .me-dish-dialog button,
+  .me-view-details {
+    transition: none;
+  }
+}
